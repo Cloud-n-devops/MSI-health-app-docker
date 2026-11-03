@@ -11,3 +11,5 @@ data:
   # 🚀 THIS IS THE SWITCH THAT TELLS AZURE TO SCRAPE YOUR HELM POD ANNOTATIONS
   pod-annotation-metric-scraping-enabled:
     "true"
+  default-targets-metrics-keep-list: |-
+    podMonitor/default/ingress-nginx-podmonitor = "nginx_ingress_controller_.*"
