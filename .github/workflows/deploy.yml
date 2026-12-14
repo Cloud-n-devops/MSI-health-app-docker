@@ -99,7 +99,7 @@ jobs:
             --set grafana.adminPassword="${{ secrets.GRAFANA_ADMIN_PASSWORD }}" \
             --wait --timeout 5m
 
-      # 7. Apply Kubernetes manifests to pull the new code
+      # 7. Apply Kubernetes manifests to pull the new codee
       - name: Deploy Workload to AKS
         run: |
           # Apply secrets & configmap first so they are available to the pods
