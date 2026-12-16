@@ -5,13 +5,14 @@ metadata:
   namespace: default
 data:
   # Structural configuration parameters stored in plain text
-  APP_ENV: "production"
+  APP_ENV: "dev"
   APP_URL: "https://cloud.gradestarsolutions.com"
   DB_CONNECTION: "mysql"
   DB_PORT: "3306"
   DB_HOST: "db-gradestar-prod.mysql.database.azure.com"
   DB_DATABASE: "gradestar_production" 
   DB_USERNAME: "gradestar_admin"
+  APP_DEBUG: true
   # Asset Storage Routing
   # Format: https://[storage-account-name].blob.core.windows.net/[container-name]
   # ASSET_URL: "https://sagradestarprodassets.blob.core.windows.net/user-uploads"
