@@ -107,7 +107,15 @@ jobs:
           KEY_VAULT_NAME: ${{ vars.KEY_VAULT_NAME }}
           AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
         run: |
-          envsubst < k8s/secretProviderClass.yml | kubectl apply -f -
+          # Guard: never apply a template with empty values
+          for v in APP_IDENTITY_CLIENT_ID KEY_VAULT_NAME AZURE_TENANT_ID; do
+            [ -n "${!v}" ] || { echo "::error::$v is empty, check GitHub secrets/vars"; exit 1; }
+          done
+          # Only substitute these three, so any other $ in the file is left alone
+          envsubst '${APP_IDENTITY_CLIENT_ID} ${KEY_VAULT_NAME} ${AZURE_TENANT_ID}' \
+            < k8s/secretProviderClass.yml | kubectl apply -f -
+
+      
 
       # 8. Apply Kubernetes manifests to pull the new codee
       - name: Deploy Workload to AKS
@@ -125,6 +133,13 @@ jobs:
           
           kubectl apply -f k8s/pvc.yml
           kubectl apply -f k8s/deployment.yml
+
+          # Fail the pipeline if the new pod doesn't become ready, and show why
+          if ! kubectl rollout status deployment/gradestar-app --timeout=300s; then
+            kubectl describe pods -l app=gradestar | tail -40
+            kubectl get events --sort-by=.lastTimestamp | tail -20
+            exit 1
+          fi
 
           # Deploy routing rules 
           kubectl apply -f k8s/ingress.yml
