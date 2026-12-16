@@ -12,7 +12,7 @@ data:
   DB_HOST: "db-gradestar-prod.mysql.database.azure.com"
   DB_DATABASE: "gradestar_production" 
   DB_USERNAME: "gradestar_admin"
-  APP_DEBUG: true
+  APP_DEBUG: "false"
   # Asset Storage Routing
   # Format: https://[storage-account-name].blob.core.windows.net/[container-name]
   # ASSET_URL: "https://sagradestarprodassets.blob.core.windows.net/user-uploads"

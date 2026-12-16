@@ -140,6 +140,8 @@ jobs:
             kubectl get events --sort-by=.lastTimestamp | tail -20
             exit 1
           fi
+          #Run Migrations
+          kubectl exec -it deploy/gradestar-app -c php -- php artisan migrate --force
 
           # Deploy routing rules 
           kubectl apply -f k8s/ingress.yml
