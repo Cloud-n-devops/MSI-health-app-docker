@@ -99,11 +99,21 @@ jobs:
             --set grafana.adminPassword="${{ secrets.GRAFANA_ADMIN_PASSWORD }}" \
             --wait --timeout 5m
 
-      # 7. Apply Kubernetes manifests to pull the new codee
+
+      # 7. Apply secrets first
+      - name: Apply Key Vault secret wiring
+        env:
+          APP_IDENTITY_CLIENT_ID: ${{ vars.APP_IDENTITY_CLIENT_ID }}
+          KEY_VAULT_NAME: ${{ vars.KEY_VAULT_NAME }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+        run: |
+          envsubst < k8s/secretProviderClass.yml | kubectl apply -f -
+
+      # 8. Apply Kubernetes manifests to pull the new codee
       - name: Deploy Workload to AKS
         run: |
           # Apply secrets & configmap first so they are available to the pods
-          kubectl apply -f k8s/secrets.yml
+          # kubectl apply -f k8s/secrets.yml
           kubectl apply -f k8s/configMap.yml
 
           # Wait a few seconds for Cert-Manager to completely wake up before issuing certs

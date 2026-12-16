@@ -17,4 +17,7 @@ data:
   # ASSET_URL: "https://sagradestarprodassets.blob.core.windows.net/user-uploads"
   ASSET_URL: "https://cloud.gradestarsolutions.com"
   MYSQL_ATTR_SSL_CA: "/var/www/certs/DigiCertGlobalRootG2.crt.pem"
-  LOG_CHANNEL=stderr
+  
+  LOG_CHANNEL: "stderr"
+  LOG_DEPRECATIONS_CHANNEL: "null"
+  LOG_LEVEL: "debug"  # change to warning or info in production. set to debug for lab testing

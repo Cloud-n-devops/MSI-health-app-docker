@@ -6,7 +6,7 @@ metadata:
   labels:
     app: gradestar
 spec:
-  replicas: 1 # Standard high-availability setup (2 separate nodes running the app) 
+  replicas: 1 # Standard high-availability setup (2 separate nodes running the app) - Set to 1 for lab setup
   selector:
     matchLabels:
       app: gradestar
@@ -14,7 +14,9 @@ spec:
     metadata:
       labels:
         app: gradestar
+        azure.workload.identity/use: "true"   # injects the federated token into the pod
     spec:
+      serviceAccountName: gradestar-sa
       # === Step 1: The Init Container (Pre-population Phase) ===
       initContainers:
         - name: code-provider
@@ -82,12 +84,12 @@ spec:
                   name: gradestar-secrets
                   key: app-key
                   
-            - name: LOG_CHANNEL
-              value: "stderr"
-            - name: LOG_DEPRECATIONS_CHANNEL
-              value: "null"
-            - name: LOG_LEVEL
-              value: "debug"
+            # - name: LOG_CHANNEL
+            #   value: "stderr"
+            # - name: LOG_DEPRECATIONS_CHANNEL
+            #   value: "null"
+            # - name: LOG_LEVEL
+            #   value: "debug"
 
           resources:
             requests:
@@ -99,6 +101,10 @@ spec:
           volumeMounts:
             - name: shared-assets
               mountPath: /var/www
+
+            - name: kv-secrets
+              mountPath: /mnt/secrets
+              readOnly: true
 
           # Mount 2: The persistent overlay strictly targeting user uploads
             - name: persistent-uploads
@@ -119,6 +125,13 @@ spec:
         - name: persistent-uploads
           persistentVolumeClaim:
             claimName: gradestar-storage-pvc
+
+        - name: kv-secrets
+          csi:
+            driver: secrets-store.csi.k8s.io
+            readOnly: true
+            volumeAttributes:
+              secretProviderClass: gradestar-kv
 
 ---
 apiVersion: v1
