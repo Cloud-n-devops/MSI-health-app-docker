@@ -7,6 +7,15 @@ metadata:
     app: gradestar
 spec:
   replicas: 1 # Standard high-availability setup (2 separate nodes running the app) - Set to 1 for lab setup
+  strategy:
+    type: Recreate          # terminate old pod(s) first, then start new ones. No extra capacity needed - Dev Environment (Budget friedly).
+
+  # strategy:
+  #   type: RollingUpdate
+  #   rollingUpdate:
+  #     maxSurge: 0          # never create an extra pod
+  #     maxUnavailable: 1    # allowed to take one down first
+
   selector:
     matchLabels:
       app: gradestar
