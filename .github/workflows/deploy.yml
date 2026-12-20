@@ -46,11 +46,25 @@ jobs:
           docker push acrgradestarprod.azurecr.io/gradestar-web:latest
 
       # 5. Connect to your AKS Cluster context
+      # - name: Set AKS Context
+      #   uses: azure/aks-set-context@v4
+      #   with:
+      #     resource-group: 'rg-aks-laravel-prod'
+      #     cluster-name: 'gradestar-aks-cluster'
+
+      - name: Install kubelogin
+        uses: azure/use-kubelogin@v1
+        with:
+          kubelogin-version: 'latest'   # pin a specific version once it works
+
       - name: Set AKS Context
         uses: azure/aks-set-context@v4
         with:
           resource-group: 'rg-aks-laravel-prod'
           cluster-name: 'gradestar-aks-cluster'
+          admin: 'false'
+          use-kubelogin: 'true'
+
 
       # 6. Install Helm and Cluster Routing/Security Infrastructure
       - name: Install Helm
