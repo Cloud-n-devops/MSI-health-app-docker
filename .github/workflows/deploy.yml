@@ -55,7 +55,7 @@ jobs:
       - name: Install kubelogin
         uses: azure/use-kubelogin@v1
         with:
-          kubelogin-version: 'latest'   # pin a specific version once it works
+          kubelogin-version: 'v0.2.23'   # pin a specific version once it works
 
       - name: Set AKS Context
         uses: azure/aks-set-context@v4
