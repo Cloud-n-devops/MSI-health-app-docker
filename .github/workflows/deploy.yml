@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main # Triggers the deployment whenever code is merged to main
+  workflow_dispatch:   # Allows manual runs from the Actions tab or CLI, no commit needed
 
 permissions:
   id-token: write # Required for secure Azure OpenID Connect (OIDC) authentication 
